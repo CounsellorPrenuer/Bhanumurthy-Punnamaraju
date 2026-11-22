@@ -24,7 +24,10 @@ export default function ContactSection({ settings }: ContactSectionProps) {
     setSubmitted(true);
   };
 
-  const email = settings?.contactInfo?.email || 'bpunnamaraju@yahoo.com';
+  const primaryEmail = 'Bhanumurthy.punnamaraju@gmail.com';
+  const alternateEmail = 'bpunnamaraju@yahoo.com';
+  const email = settings?.contactInfo?.email || primaryEmail;
+  const secondaryEmail = settings?.contactInfo?.secondaryEmail || alternateEmail;
   const phone = settings?.contactInfo?.phone || '+91 9949162220';
 
   return (
@@ -62,12 +65,29 @@ export default function ContactSection({ settings }: ContactSectionProps) {
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Email Us</p>
-                    <p className="text-base font-semibold text-slate-900 group-hover:text-blue-900 transition-colors">
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Email (Primary)</p>
+                    <p className="text-sm sm:text-base font-semibold text-slate-900 group-hover:text-blue-900 transition-colors break-all">
                       {email}
                     </p>
                   </div>
                 </a>
+
+                {secondaryEmail && (
+                  <a
+                    href={`mailto:${secondaryEmail}`}
+                    className="flex items-start gap-4 p-3 rounded-2xl hover:bg-white transition-colors group"
+                  >
+                    <div className="w-12 h-12 rounded-xl bg-blue-900/80 text-amber-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                      <Mail className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Alternate Email</p>
+                      <p className="text-sm sm:text-base font-semibold text-slate-900 group-hover:text-blue-900 transition-colors break-all">
+                        {secondaryEmail}
+                      </p>
+                    </div>
+                  </a>
+                )}
 
                 <a
                   href={`tel:${phone}`}

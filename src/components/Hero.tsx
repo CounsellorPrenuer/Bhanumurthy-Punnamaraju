@@ -15,9 +15,9 @@ export default function Hero({ homeData, founderData }: HeroProps) {
     : '/founder.jpeg';
 
   const defaultStats = [
-    { label: 'Years of Experience', value: '20+', icon: Award },
-    { label: 'Students & Professionals Mentored', value: '1,500+', icon: Users },
-    { label: 'Career Pathways Covered', value: '850+', icon: BookOpen },
+    { label: 'Years of Experience', value: '25+', icon: Award },
+    { label: 'Trained Corporate Professionals', value: '1500+', icon: Users },
+    { label: 'Corporate Workshops in PM', value: '100+', icon: BookOpen },
     { label: 'Psychometric Accuracy', value: '98%', icon: Compass },
   ];
 
@@ -60,19 +60,19 @@ export default function Hero({ homeData, founderData }: HeroProps) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
               <div className="flex items-center gap-2.5 text-sm font-medium text-slate-700">
                 <CheckCircle2 className="w-5 h-5 text-amber-500 shrink-0" />
+                <span>Certified Project Management Professional</span>
+              </div>
+              <div className="flex items-center gap-2.5 text-sm font-medium text-slate-700">
+                <CheckCircle2 className="w-5 h-5 text-amber-500 shrink-0" />
+                <span>25 yrs of Corporate and Academic wisdom</span>
+              </div>
+              <div className="flex items-center gap-2.5 text-sm font-medium text-slate-700">
+                <CheckCircle2 className="w-5 h-5 text-amber-500 shrink-0" />
                 <span>Certified Mentoria Psychometric Coach</span>
               </div>
               <div className="flex items-center gap-2.5 text-sm font-medium text-slate-700">
                 <CheckCircle2 className="w-5 h-5 text-amber-500 shrink-0" />
-                <span>20+ Years Corporate & Academic Wisdom</span>
-              </div>
-              <div className="flex items-center gap-2.5 text-sm font-medium text-slate-700">
-                <CheckCircle2 className="w-5 h-5 text-amber-500 shrink-0" />
                 <span>Stream & College Admission Roadmaps</span>
-              </div>
-              <div className="flex items-center gap-2.5 text-sm font-medium text-slate-700">
-                <CheckCircle2 className="w-5 h-5 text-amber-500 shrink-0" />
-                <span>Executive Career Pivot Guidance</span>
               </div>
             </div>
 
@@ -91,6 +91,22 @@ export default function Hero({ homeData, founderData }: HeroProps) {
               >
                 <span>{homeData?.hero?.secondaryCtaText || 'Schedule Consultation'}</span>
               </Link>
+            </div>
+
+            {/* Below Explore Mentoria Packages Highlights */}
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-x-6 gap-y-2.5 pt-2 text-xs sm:text-sm font-medium text-slate-700">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>25+ years of experience</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>Trained 1500 + Corporate Professionals</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>Conducted 100+ Corporate Workshops in Project Management</span>
+              </div>
             </div>
           </div>
 
@@ -119,12 +135,12 @@ export default function Hero({ homeData, founderData }: HeroProps) {
                         <h2 className="text-base sm:text-lg font-bold text-slate-900">
                           {founderData?.name || 'Bhanumurthy Punnamaraju'}
                         </h2>
-                        <p className="text-xs sm:text-sm font-semibold text-blue-900">
-                          {founderData?.title || 'Senior Career Mentor & Educator'}
+                        <p className="text-xs sm:text-sm font-semibold text-blue-900 leading-snug">
+                          {founderData?.title || 'Senior Career Mentor, Educator, Project Management Trainer & Consultant'}
                         </p>
                       </div>
-                      <div className="bg-amber-400 text-blue-950 text-xs font-black px-3 py-1.5 rounded-full shadow-xs">
-                        20+ Yrs Exp
+                      <div className="bg-amber-400 text-blue-950 text-xs font-black px-3 py-1.5 rounded-full shadow-xs whitespace-nowrap">
+                        25+ yrs Exp
                       </div>
                     </div>
                   </div>

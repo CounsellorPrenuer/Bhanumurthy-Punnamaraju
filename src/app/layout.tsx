@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = settings?.seo?.metaTitle || "Gamyasarthi | Bhanumurthy Punnamaraju - Career Counselling & Mentoring";
   const description =
     settings?.seo?.metaDescription ||
-    "With 20+ years of experience, Bhanumurthy Punnamaraju guides students, graduates, and professionals toward clarity, purpose, and lasting success.";
+    "With 25+ years of experience, Bhanumurthy Punnamaraju guides students, graduates, and professionals toward clarity, purpose, and lasting success.";
 
   return {
     metadataBase: new URL("https://gamyasarthi.com"),

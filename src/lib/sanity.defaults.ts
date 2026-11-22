@@ -8,7 +8,8 @@ export const fallbackSiteSettings: SiteSettings = {
   primaryColor: '#F59E0B',
   secondaryColor: '#1E3A8A',
   contactInfo: {
-    email: 'bpunnamaraju@yahoo.com',
+    email: 'Bhanumurthy.punnamaraju@gmail.com',
+    secondaryEmail: 'bpunnamaraju@yahoo.com',
     phone: '+91 9949162220',
     whatsapp: '+919949162220',
     location: 'India'
@@ -20,15 +21,15 @@ export const fallbackSiteSettings: SiteSettings = {
   },
   primaryCta: {
     title: 'Book a Mentoring Session',
-    link: '#contact'
+    link: '#contact-us'
   },
   footer: {
-    brandDescription: 'Gamyasarthi provides comprehensive career counseling, personalized mentoring, and stream advisory backed by 20+ years of expertise and certified Mentoria psychometric frameworks.',
+    brandDescription: 'Gamyasarthi provides comprehensive career counseling, personalized mentoring, and stream advisory backed by 25+ years of expertise and certified Mentoria psychometric frameworks.',
     copyright: `© ${new Date().getFullYear()} Gamyasarthi - Bhanumurthy Punnamaraju. All rights reserved.`
   },
   seo: {
     metaTitle: 'Gamyasarthi | Bhanumurthy Punnamaraju - Career Counselling & Mentoring',
-    metaDescription: 'With 20+ years of multi-domain experience, Bhanumurthy Punnamaraju guides students, graduates, and professionals toward clarity, purpose, and lasting success.'
+    metaDescription: 'With 25+ years of multi-domain experience, Bhanumurthy Punnamaraju guides students, graduates, and professionals toward clarity, purpose, and lasting success.'
   }
 };
 
@@ -36,15 +37,15 @@ export const fallbackHomePage: HomePageData = {
   hero: {
     badge: 'Certified Career Mentorship & Strategic Advisory',
     heading: 'Discover Your True Potential & Build a Fulfilling Career',
-    subheading: 'With 20+ years of multi-domain industry and academic experience, Bhanumurthy Punnamaraju empowers students and professionals to navigate pivotal career crossroads with clarity, science-backed assessments, and strategic confidence.',
+    subheading: 'With 25+ years of multi-domain industry and academic experience, Bhanumurthy Punnamaraju empowers students and professionals to navigate pivotal career crossroads with clarity, science-backed assessments, and strategic confidence.',
     primaryCtaText: 'Explore Mentoria Packages',
-    primaryCtaLink: '#packages',
+    primaryCtaLink: '#mentoria-packages',
     secondaryCtaText: 'Schedule a Consultation',
-    secondaryCtaLink: '#contact',
+    secondaryCtaLink: '#contact-us',
     stats: [
-      { label: 'Years of Experience', value: '20+' },
-      { label: 'Students & Professionals Mentored', value: '1500+' },
-      { label: 'Validated Career Paths', value: '850+' },
+      { label: 'Years of Experience', value: '25+' },
+      { label: 'Trained Corporate Professionals', value: '1500+' },
+      { label: 'Corporate Workshops in PM', value: '100+' },
       { label: 'Psychometric Accuracy', value: '98%' }
     ]
   },
@@ -60,8 +61,8 @@ export const fallbackHomePage: HomePageData = {
     },
     {
       _key: 'vp2',
-      title: '20+ Years Corporate & Academic Wisdom',
-      description: 'Practical industry insight from senior executive consulting and academic leadership, not generic theoretical advice.'
+      title: '25 yrs of Corporate and Academic wisdom',
+      description: 'Practical industry insight from senior executive consulting, project management leadership, and academic wisdom, not generic theoretical advice.'
     },
     {
       _key: 'vp3',
@@ -78,20 +79,23 @@ export const fallbackHomePage: HomePageData = {
 
 export const fallbackFounder: FounderData = {
   name: 'Bhanumurthy Punnamaraju',
-  title: 'Senior Career Mentor, Consultant & Educator',
+  title: 'Senior Career Mentor, Educator, Project Management Trainer & Consultant',
   brandName: 'Gamyasarthi',
   photo: { _type: 'image', asset: { _ref: 'local-founder', _type: 'reference' } },
-  bio: 'With 20+ years of experience across teaching, consulting, and diverse professional domains, I help individuals navigate career decisions with clarity and confidence. My guidance combines practical industry insights with personalized mentoring to identify strengths, explore opportunities, build career strategies, and make informed choices for long-term professional growth.',
+  bio: 'With 25+ years of experience across teaching, consulting, and diverse professional domains, I help individuals navigate career decisions with clarity and confidence. My guidance combines practical industry insights with personalized mentoring to identify strengths, explore opportunities, build career strategies, and make informed choices for long-term professional growth.',
   philosophy: 'Every individual possesses a unique blueprint of strengths, interests, and potential. Successful careers are never accidents of luck—they are built on self-awareness, informed research, and strategic execution.',
-  experienceYears: '20+',
+  experienceYears: '25+',
   keyHighlights: [
-    'Over two decades of rich leadership in higher education, institutional mentoring, and corporate consulting.',
-    'Certified career strategist skilled in psychometric assessment interpretation and multi-year roadmap design.',
-    'Mentored students from premier schools, universities, and early-to-mid career professionals transitioning roles.',
-    'Dedicated to ethical, transparent, and student-first guidance without commercial bias.'
+    'Guest Faculty for NAARM & MANAGE for Project Management courses – Designed and Trained Project Management courses',
+    'Over 25 years of rich leadership in higher education, institutional mentoring, and corporate consulting.',
+    'Certified Project Management Professional and career strategist skilled in psychometric assessment interpretation and multi-year roadmap design.',
+    'Trained 1500+ Corporate Professionals & conducted 100+ Corporate Workshops in Project Management.',
+    'Mentored students from premier schools, universities, and early-to-mid career professionals transitioning roles.'
   ],
   credentials: [
-    'Senior Academician & Domain Consultant',
+    'Senior Career Mentor, Educator, Project Management Trainer & Consultant',
+    'Certified Project Management Professional',
+    'Guest Faculty for NAARM & MANAGE for Project Management courses',
     'Certified Mentoria Career Coach & Psychometric Practitioner',
     'Expert in Stream Selection, College Admissions & Executive Career Pivots',
     'Advisor to Educational Institutions & Corporate Talent Forums'

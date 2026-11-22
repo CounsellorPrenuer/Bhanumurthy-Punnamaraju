@@ -20,7 +20,8 @@ export default function Footer({ settings }: FooterProps) {
     { label: 'Contact Us', href: '#contact-us' },
   ];
 
-  const email = settings?.contactInfo?.email || 'bpunnamaraju@yahoo.com';
+  const email = settings?.contactInfo?.email || 'Bhanumurthy.punnamaraju@gmail.com';
+  const secondaryEmail = settings?.contactInfo?.secondaryEmail || 'bpunnamaraju@yahoo.com';
   const phone = settings?.contactInfo?.phone || '+91 9949162220';
 
   return (
@@ -142,6 +143,14 @@ export default function Footer({ settings }: FooterProps) {
                   {email}
                 </a>
               </li>
+              {secondaryEmail && (
+                <li className="flex items-center gap-3">
+                  <Mail className="w-4 h-4 text-amber-400 shrink-0" />
+                  <a href={`mailto:${secondaryEmail}`} className="hover:text-white transition-colors truncate">
+                    {secondaryEmail}
+                  </a>
+                </li>
+              )}
               <li className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-amber-400 shrink-0" />
                 <a href={`tel:${phone}`} className="hover:text-white transition-colors">

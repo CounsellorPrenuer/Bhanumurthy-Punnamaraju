@@ -16,6 +16,7 @@ export interface SiteSettings {
   secondaryColor?: string;
   contactInfo: {
     email: string;
+    secondaryEmail?: string;
     phone: string;
     whatsapp?: string;
     address?: string;

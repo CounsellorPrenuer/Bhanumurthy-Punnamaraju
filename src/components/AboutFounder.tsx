@@ -14,14 +14,17 @@ export default function AboutFounder({ founder }: AboutFounderProps) {
     : '/founder.jpeg';
 
   const defaultHighlights = [
-    '20+ years of high-impact experience spanning teaching, executive advisory, and student mentorship.',
+    'Guest Faculty for NAARM & MANAGE for Project Management courses – Designed and Trained Project Management courses',
+    '25+ years of high-impact experience spanning teaching, executive advisory, and student mentorship.',
     'Certified in Mentoria’s scientific psychometric framework, analyzing personality, interests, and abilities.',
-    'Helped 1500+ students & professionals gain clarity on stream choices, college degrees, and career pivots.',
+    'Trained 1500+ corporate professionals and conducted 100+ workshops in project management.',
     'Unbiased, transparent, and personalized strategy tailored to each individual’s strengths.',
   ];
 
   const defaultCredentials = [
     'Senior Academician & Management Consultant',
+    'Certified Project Management Professional',
+    'Guest Faculty for NAARM & MANAGE for Project Management courses',
     'Certified Career Coach & Psychometric Assessment Specialist',
     'Expert in Grade 8–12 Stream Selection & College Admissions',
     'Executive Career Strategist for Working Professionals',
@@ -41,7 +44,7 @@ export default function AboutFounder({ founder }: AboutFounderProps) {
             About <span className="text-blue-900">{founder?.name || 'Bhanumurthy Punnamaraju'}</span>
           </h2>
           <p className="mt-4 text-base sm:text-lg text-slate-600">
-            {founder?.title || 'Senior Career Mentor, Consultant & Educator'}
+            {founder?.title || 'Senior Career Mentor, Educator, Project Management Trainer & Consultant'}
           </p>
         </div>
 
@@ -68,11 +71,11 @@ export default function AboutFounder({ founder }: AboutFounderProps) {
                   <div className="absolute bottom-6 left-6 right-6 p-5 rounded-2xl bg-white/95 backdrop-blur-md shadow-xl border border-white">
                     <div className="flex items-center gap-4">
                       <div className="w-12 h-12 rounded-xl bg-amber-400 text-blue-950 flex items-center justify-center font-black text-xl shadow-xs">
-                        20+
+                        25+
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-slate-900">Years of Multidisciplinary Leadership</h4>
-                        <p className="text-xs text-slate-600">Educator • Consultant • Career Architect</p>
+                        <p className="text-xs text-slate-600">Educator • Project Management Trainer • Consultant</p>
                       </div>
                     </div>
                   </div>
@@ -100,7 +103,7 @@ export default function AboutFounder({ founder }: AboutFounderProps) {
               </h3>
               <p className="text-slate-600 leading-relaxed text-base sm:text-lg">
                 {founder?.bio ||
-                  'With 20+ years of experience across teaching, consulting, and diverse professional domains, I help individuals navigate career decisions with clarity and confidence. My guidance combines practical industry insights with personalized mentoring to identify strengths, explore opportunities, build career strategies, and make informed choices for long-term professional growth.'}
+                  'With 25+ years of experience across teaching, consulting, and diverse professional domains, I help individuals navigate career decisions with clarity and confidence. My guidance combines practical industry insights with personalized mentoring to identify strengths, explore opportunities, build career strategies, and make informed choices for long-term professional growth.'}
               </p>
             </div>
 
@@ -129,9 +132,12 @@ export default function AboutFounder({ founder }: AboutFounderProps) {
                 Key Highlights & Capabilities
               </h4>
               <div className="grid grid-cols-1 gap-2.5">
-                {(founder?.keyHighlights && founder.keyHighlights.length > 0
+                {(founder?.keyHighlights?.some((h) => h.includes('NAARM & MANAGE'))
                   ? founder.keyHighlights
-                  : defaultHighlights
+                  : [
+                      'Guest Faculty for NAARM & MANAGE for Project Management courses – Designed and Trained Project Management courses',
+                      ...(founder?.keyHighlights || defaultHighlights),
+                    ]
                 ).map((item, idx) => (
                   <div key={idx} className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
