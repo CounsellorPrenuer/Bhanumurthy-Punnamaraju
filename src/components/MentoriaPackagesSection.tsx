@@ -1,9 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import { Check, X, Sparkles, ArrowRight, ShieldCheck, Zap } from 'lucide-react';
 import { MentoriaPackageItem, CustomPackageItem } from '@/types/sanity';
+import CheckoutModal, { SelectedPackage } from '@/components/CheckoutModal';
+import { parsePriceToNumber } from '@/lib/workerApi';
 
 interface MentoriaPackagesSectionProps {
   packages: MentoriaPackageItem[];
@@ -23,6 +24,7 @@ export default function MentoriaPackagesSection({
   ] as const;
 
   const [activeTab, setActiveTab] = useState<string>('8-9 STUDENTS');
+  const [selectedPackage, setSelectedPackage] = useState<SelectedPackage | null>(null);
 
   // Filter package matching the active tab
   const currentPackage = packages.find((pkg) => pkg.category === activeTab) || packages[0];
@@ -179,17 +181,34 @@ export default function MentoriaPackagesSection({
 
                 {/* Card CTA */}
                 <div className="pt-6">
-                  <Link
-                    href="#contact-us"
-                    className={`w-full py-4 px-6 rounded-full font-bold text-center text-sm transition-all duration-200 flex items-center justify-center gap-2 shadow-md ${
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedPackage({
+                        packageId: `${activeTab}:${plan.planName}`,
+                        title: `${plan.planName} (${activeTab})`,
+                        subtitle: plan.duration || plan.sessions,
+                        priceLabel: plan.price,
+                        amount: parsePriceToNumber(plan.price),
+                        defaultCategory:
+                          activeTab === '8-9 STUDENTS'
+                            ? 'Grades 8-9 Student'
+                            : activeTab === '10-12 STUDENTS'
+                              ? 'Grades 10-12 Student'
+                              : activeTab === 'COLLEGE GRADUATES'
+                                ? 'College Graduate'
+                                : 'Working Professional',
+                      })
+                    }
+                    className={`w-full py-4 px-6 rounded-full font-bold text-center text-sm transition-all duration-200 flex items-center justify-center gap-2 shadow-md cursor-pointer ${
                       isPremium
                         ? 'bg-amber-400 hover:bg-amber-300 text-blue-950 hover:shadow-amber-400/20 hover:shadow-lg'
                         : 'bg-blue-900 hover:bg-blue-800 text-white hover:shadow-blue-900/20 hover:shadow-lg'
                     }`}
                   >
-                    <span>BUY NOW / ENQUIRE</span>
+                    <span>BUY NOW</span>
                     <ArrowRight className="w-4 h-4" />
-                  </Link>
+                  </button>
                 </div>
               </div>
             );
@@ -240,13 +259,22 @@ export default function MentoriaPackagesSection({
                 </div>
 
                 <div className="pt-4 border-t border-slate-200/60">
-                  <Link
-                    href="#contact-us"
-                    className="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-xl bg-blue-900/10 hover:bg-blue-900 text-blue-900 hover:text-white font-bold text-xs transition-all duration-200"
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedPackage({
+                        packageId: addon._id,
+                        title: addon.title,
+                        subtitle: addon.category,
+                        priceLabel: addon.price,
+                        amount: parsePriceToNumber(addon.price),
+                      })
+                    }
+                    className="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-xl bg-blue-900/10 hover:bg-blue-900 text-blue-900 hover:text-white font-bold text-xs transition-all duration-200 cursor-pointer"
                   >
-                    <span>BUY NOW / SELECT</span>
+                    <span>BUY NOW</span>
                     <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
-                  </Link>
+                  </button>
                 </div>
               </div>
             ))}
@@ -254,6 +282,12 @@ export default function MentoriaPackagesSection({
         </div>
 
       </div>
+
+      <CheckoutModal
+        key={selectedPackage?.packageId || 'closed'}
+        selectedPackage={selectedPackage}
+        onClose={() => setSelectedPackage(null)}
+      />
     </section>
   );
 }

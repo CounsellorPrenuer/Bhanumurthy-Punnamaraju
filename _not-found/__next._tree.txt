@@ -1,4 +1,4 @@
-:HL["/Bhanumurthy-Punnamaraju/_next/static/chunks/3qu3wyb7i2z52.css","style"]
+:HL["/Bhanumurthy-Punnamaraju/_next/static/chunks/1boxb3y2vztl0.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"MSGky5FD77ii5yE5NcLB8","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"EFa_TRYIb69sJboLWMlMy","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

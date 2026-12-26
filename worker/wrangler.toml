@@ -1,0 +1,8 @@
+name = "gamyasarthi-payments-api"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "gamyasarthi-db"
+database_id = "eafae83f-2c95-431e-9fbc-62961ada5df4"

@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle2, MessageSquare, Clock } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, CheckCircle2, MessageSquare, Clock, Loader2, AlertCircle } from 'lucide-react';
 import { SiteSettings } from '@/types/sanity';
+import { submitContactEnquiry } from '@/lib/workerApi';
 
 interface ContactSectionProps {
   settings: SiteSettings;
@@ -18,10 +19,35 @@ export default function ContactSection({ settings }: ContactSectionProps) {
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [lastSubmitted, setLastSubmitted] = useState<typeof formData | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitError('');
+    setSubmitting(true);
+
+    try {
+      const res = await submitContactEnquiry(formData);
+      if (res.ok) {
+        setLastSubmitted(formData);
+        setSubmitted(true);
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          category: 'Grades 8-9 Student',
+          message: '',
+        });
+      } else {
+        setSubmitError(res.error || 'Could not submit your request. Please try again.');
+      }
+    } catch {
+      setSubmitError('Network error while sending your enquiry. Please try again or contact via WhatsApp.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const primaryEmail = 'Bhanumurthy.punnamaraju@gmail.com';
@@ -153,15 +179,25 @@ export default function ContactSection({ settings }: ContactSectionProps) {
                 </div>
                 <h3 className="text-2xl font-bold text-slate-900">Message Received!</h3>
                 <p className="text-slate-600 max-w-md mx-auto text-sm sm:text-base">
-                  Thank you for reaching out. Bhanumurthy Punnamaraju will review your query and connect with you shortly.
+                  Thank you for reaching out. Your enquiry has been saved and Bhanumurthy Punnamaraju will connect with you shortly.
                 </p>
-                <button
-                  type="button"
-                  onClick={() => setSubmitted(false)}
-                  className="mt-4 px-6 py-2.5 rounded-full bg-blue-900 text-white font-semibold text-sm hover:bg-blue-800 transition-colors"
-                >
-                  Send Another Message
-                </button>
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                  {lastSubmitted && (
+                    <a
+                      href={`mailto:${email}?subject=${encodeURIComponent(`Consultation Enquiry from ${lastSubmitted.name}`)}&body=${encodeURIComponent(`Name: ${lastSubmitted.name}\nPhone: ${lastSubmitted.phone}\nEmail: ${lastSubmitted.email}\nCategory: ${lastSubmitted.category}\n\n${lastSubmitted.message}`)}`}
+                      className="px-5 py-2.5 rounded-full border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50 transition-colors"
+                    >
+                      Open Copy in Email App
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    className="px-6 py-2.5 rounded-full bg-blue-900 text-white font-semibold text-sm hover:bg-blue-800 transition-colors cursor-pointer"
+                  >
+                    Send Another Message
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -253,12 +289,29 @@ export default function ContactSection({ settings }: ContactSectionProps) {
                   />
                 </div>
 
+                {submitError && (
+                  <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>{submitError}</span>
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full py-4 px-6 rounded-full bg-gradient-to-r from-blue-900 to-indigo-900 hover:from-blue-800 hover:to-indigo-800 text-white font-bold text-sm shadow-md hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+                  disabled={submitting}
+                  className="w-full py-4 px-6 rounded-full bg-gradient-to-r from-blue-900 to-indigo-900 hover:from-blue-800 hover:to-indigo-800 text-white font-bold text-sm shadow-md hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                 >
-                  <span>Submit Consultation Request</span>
-                  <Send className="w-4 h-4" />
+                  {submitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Sending Request...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Submit Consultation Request</span>
+                      <Send className="w-4 h-4" />
+                    </>
+                  )}
                 </button>
               </form>
             )}
